@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>اختبار اللسانيات — أسئلة نظرية + QCM</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{ --bg:#f7fbff; --card:#fff; --accent:#1d6ad8; --good:#2f855a; --bad:#c53030; --muted:#556; }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Cairo",sans-serif;background:var(--bg);color:#111;line-height:1.8;padding:16px}
+  .container{max-width:1100px;margin:12px auto}
+  header{background:linear-gradient(90deg, rgba(29,106,216,0.06), rgba(43,138,120,0.03));padding:14px;border-left:6px solid var(--accent);border-radius:10px}
+  header h1{margin:0;color:var(--accent)}
+  header p{margin:8px 0 0;color:var(--muted)}
+  .card{background:var(--card);padding:16px;border-radius:10px;margin-top:14px;box-shadow:0 10px 30px rgba(10,30,60,0.04)}
+  h2{color:var(--accent);margin-top:0}
+  .theory-list{list-style:none;padding:0;margin:0}
+  .theory-item{border:1px solid #eef6ff;background:#fbfeff;padding:12px;border-radius:8px;margin-bottom:10px;cursor:pointer}
+  .theory-q{font-weight:700;color:var(--accent)}
+  .theory-a{display:none;margin-top:8px;color:var(--good);background:#f1fbf6;padding:10px;border-radius:6px;border:1px solid rgba(47,133,90,0.08)}
+  .qcard{border:1px solid #e6eef9;background:#fff;padding:12px;border-radius:10px;margin-bottom:12px}
+  .qtitle{font-weight:700;color:var(--accent);margin:0 0 8px 0}
+  .options{display:flex;flex-direction:column;gap:8px}
+  .option{background:#f8fbff;border:1px solid #dbeeff;padding:10px;border-radius:8px;cursor:pointer;font-weight:600}
+  .option.correct{background:#dff6e9;border-color:rgba(47,133,90,0.35);color:var(--good)}
+  .option.wrong{background:#ffecec;border-color:rgba(197,48,48,0.2);color:var(--bad)}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:700}
+  .btn.secondary{background:#fff;color:var(--accent);border:1px solid rgba(29,106,216,0.12)}
+  .result{margin-top:12px;font-weight:800;color:var(--accent);font-size:18px}
+</style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>اختبار شامل — اللسانيات</h1>
+      <p>20 سؤالًا نظريًا + 20 سؤال QCM مع التصحيح التلقائي</p>
+    </header>
+
+    <!--==================== الأسئلة النظرية ====================-->
+    <section class="card">
+      <h2>أسئلة نظرية (اضغط لعرض الإجابة)</h2>
+      <ul id="theoryList" class="theory-list"></ul>
+    </section>
+
+    <!--==================== أسئلة QCM ====================-->
+    <section class="card">
+      <h2>أسئلة QCM مع التقييم</h2>
+      <div id="quizContainer"></div>
+
+      <div class="controls">
+        <button id="showScoreBtn" class="btn">عرض النتيجة</button>
+        <button id="resetBtn" class="btn secondary">إعادة تعيين</button>
+        <div id="scoreBox" class="result"></div>
+      </div>
+    </section>
+
+    <footer style="text-align:center;margin-top:20px;color:var(--muted)">
+      صفحة اختبار اللسانيات — سنة أولى جامعي
+    </footer>
+  </div>
+
+<script>
+/*======================== 20 سؤال نظري ========================*/
+const theoryQuestions = [
+  {q:"1) ما تعريف علم اللسانيات؟", a:"علم يدرس اللغة الإنسانية دراسة علمية موضوعية تعتمد المنهج والتحليل والاستخلاص."},
+  {q:"2) ما أصل مصطلح اللسانيات Linguistique؟", a:"ظهر في الفرنسية عام 1800 مع ازدهار الدراسات اللغوية المقارنة."},
+  {q:"3) لماذا يُعد دي سوسير مؤسس اللسانيات الحديثة؟", a:"لأنه وضع التمييز بين التزامن والتاريخ، واعتبر اللغة نظامًا من العلاقات."},
+  {q:"4) ما الفرق بين 'الوصف' و'التقعيد' في دراسة اللغة؟", a:"الوصف يدرس اللغة كما تُستعمل، والتقعيد يفرض قواعد معيارية."},
+  {q:"5) ما معنى الموضوعية في اللسانيات؟", a:"دراسة اللغة دون أحكام مسبقة أو اعتبارات خارجية."},
+  {q:"6) ما علاقة اللسانيات بالعلوم الطبيعية؟", a:"تشترك معها في المنهج العلمي والدقة في التحليل خاصة في الصوتيات."},
+  {q:"7) ما المقصود بالدرس التزامني؟", a:"دراسة اللغة في لحظة زمنية معينة دون النظر إلى تاريخها."},
+  {q:"8) ما المقصود بالدرس التاريخي؟", a:"دراسة تطور اللغة عبر الزمن."},
+  {q:"9) ما هي اللسانيات الاجتماعية؟", a:"علم يدرس علاقة اللغة بالمجتمع ولهجاته وطبقاته."},
+  {q:"10) ما هي اللسانيات النفسية؟", a:"علم يدرس اكتساب اللغة ومعالجتها في الدماغ."},
+  {q:"11) ما هي اللسانيات الحاسوبية؟", a:"تطبيق مبادئ اللسانيات في معالجة اللغة طبيعيًا داخل الأنظمة الذكية."},
+  {q:"12) لماذا تعد اللسانيات علمًا متفرعًا؟", a:"لأنها تشمل مجالات عديدة مثل الأصوات، النحو، الدلالة، التداولية."},
+  {q:"13) ما أهم خصائص المنهج اللساني؟", a:"العلمية، الوصفية، الموضوعية، التصنيف."},
+  {q:"14) ما هو المنهج البنيوي؟", a:"منهج يدرس اللغة كنظام مترابط من العلاقات بين الوحدات."},
+  {q:"15) ما هي التوليدية؟", a:"نظرية وضعها تشومسكي تهتم بالقواعد العقلية التي تولد الجمل."},
+  {q:"16) ما مفهوم التداولية؟", a:"دراسة استعمال اللغة في السياق وارتباطها بالمتكلم والمقام."},
+  {q:"17) ما معنى اللسانيات التاريخية؟", a:"دراسة التحولات التي طرأت على اللغة عبر الزمن."},
+  {q:"18) ما مساهمة وليام جونز؟", a:"اكتشف الصلة بين اللغات الهندوأوروبية سنة 1786."},
+  {q:"19) ما هي اللسانيات العصبية؟", a:"علم يدرس الأساس العصبي للغة داخل الدماغ."},
+  {q:"20) ما خلاصة تطور اللسانيات؟", a:"انتقلت من المقارنة التاريخية إلى البنيوية ثم التوليدية والتداولية والعرفانية."}
+];
+
+const theoryListEl = document.getElementById("theoryList");
+theoryQuestions.forEach(item=>{
+  const li=document.createElement("li");
+  li.className="theory-item";
+  li.innerHTML=`<div class="theory-q">${item.q}</div>
+                <div class="theory-a">${item.a}</div>`;
+  li.onclick=()=> {
+    const ans=li.querySelector(".theory-a");
+    ans.style.display = ans.style.display==="block" ? "none" : "block";
+  };
+  theoryListEl.appendChild(li);
+});
+
+/*======================== QCM ========================*/
+const qcm = [
+  {q:"1) من هو الأب المؤسس لللسانيات الحديثة؟", options:["تشومسكي","دي سوسير","بلومفيلد"], correct:1},
+  {q:"2) أين ظهر مصطلح Linguistique أول مرة؟", options:["الفرنسية","الإنجليزية","الألمانية"], correct:0},
+  {q:"3) ما هو الدرس التزامني؟", options:["دراسة اللغة الآن","دراسة تطورها","دراسة لهجاتها"], correct:0},
+  {q:"4) أي مرحلة جاءت قبل البنيوية؟", options:["التوليدية","اللسانيات التاريخية","التداولية"], correct:1},
+  {q:"5) ما أبرز اهتمام البنيوية؟", options:["العقل اللغوي","العلاقات داخل النظام اللغوي","السياق التداولي"], correct:1},
+  {q:"6) ما معنى العلمية؟", options:["إصدار أحكام","اتباع منهج محدد","الاعتماد على التراث"], correct:1},
+  {q:"7) من مؤسس التوليدية؟", options:["دي سوسير","تشومسكي","ياكوبسون"], correct:1},
+  {q:"8) ماذا تدرس اللسانيات الاجتماعية؟", options:["البنية العقلية","علاقة اللغة بالمجتمع","الصوتيات فقط"], correct:1},
+  {q:"9) ما المقصود بالوصفية؟", options:["الحكم على اللغة","دراستها كما تُستعمل","منع اللهجات"], correct:1},
+  {q:"10) ما علاقة اللسانيات بالحاسوب؟", options:["لا علاقة","معالجة اللغة آليًا","تطوير الألعاب"], correct:1},
+  {q:"11) ما هو المنهج التاريخي؟", options:["تتبع التحول عبر الزمن","دراسة لغات الأطفال","السياق التداولي"], correct:0},
+  {q:"12) ماذا تدرس الدلالة؟", options:["الأصوات","المعاني","الخطاب السياسي"], correct:1},
+  {q:"13) أي مرحلة ظهرت سنة 1957؟", options:["التوليدية","البنيوية","التاريخية"], correct:0},
+  {q:"14) أي علم يدرس اكتساب اللغة؟", options:["النفسية","العصبية","الاجتماعية"], correct:0},
+  {q:"15) من اكتشف علاقة اللغات الهندوأوروبية؟", options:["دي سوسير","وليم جونز","تشومسكي"], correct:1},
+  {q:"16) ما السمة الأساسية للتداولية؟", options:["القواعد","السياق والاستعمال","الأصوات"], correct:1},
+  {q:"17) ما وظيفة الصوتيات؟", options:["دراسة الأصوات وخصائصها","دراسة المعاني","دراسة الجمل"], correct:0},
+  {q:"18) أي علم يدرس اللغة في الدماغ؟", options:["اللسانيات العصبية","اللسانيات النفسية","التوليدية"], correct:0},
+  {q:"19) ماذا تدرس العرفانية؟", options:["البيئة","العقل واللغة","اللهجات"], correct:1},
+  {q:"20) ما خلاصة الدرس؟", options:["اللسانيات علم تراثي","علم حديث متعدد الفروع","ليس علمًا مستقلاً"], correct:1}
+];
+
+let score=0, answered=0;
+const quizContainer=document.getElementById("quizContainer");
+
+qcm.forEach((item,idx)=>{
+  const card=document.createElement("div");
+  card.className="qcard";
+  card.innerHTML=`<div class="qtitle">${item.q}</div>`;
+  const optsDiv=document.createElement("div");
+  optsDiv.className="options";
+
+  item.options.forEach((opt,i)=>{
+    const o=document.createElement("div");
+    o.className="option";
+    o.textContent=opt;
+    o.onclick=()=>{
+      if(card.dataset.answered==="true")return;
+      card.dataset.answered="true";
+      answered++;
+      if(i===item.correct){ o.classList.add("correct"); score++; }
+      else{
+        o.classList.add("wrong");
+        optsDiv.children[item.correct].classList.add("correct");
+      }
+    };
+    optsDiv.appendChild(o);
+  });
+
+  card.appendChild(optsDiv);
+  quizContainer.appendChild(card);
+});
+
+/*======================== الأزرار ========================*/
+document.getElementById("showScoreBtn").onclick=()=>{
+  const box=document.getElementById("scoreBox");
+  let un = qcm.length - answered;
+  box.textContent = `نتيجتك: ${score} من ${qcm.length}` + (un>0 ? ` — لم تُجب على ${un} سؤال` : "");
+};
+
+document.getElementById("resetBtn").onclick=()=>{
+  score=0; answered=0;
+  document.getElementById("scoreBox").textContent="";
+  document.querySelectorAll(".qcard").forEach(card=>{
+    card.dataset.answered="false";
+    card.querySelectorAll(".option").forEach(o=>{
+      o.classList.remove("correct","wrong");
+    });
+  });
+};
+</script>
+
+</body>
+</html>
